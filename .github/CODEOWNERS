@@ -1,0 +1,11 @@
+# Default owners
+* @vuon-web/core-team
+
+# Only core team approve workflow
+.github/workflows/* @@vuon-web/platform-team @@vuon-web/owner
+
+# Release
+.goreleaser.yml @@vuon-web/platform-team
+
+# Docker
+docker/* @@vuon-web/platform-team

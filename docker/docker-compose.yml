@@ -1,0 +1,345 @@
+services:
+  nats1:
+    image: nats:2.11-alpine
+    container_name: nats1
+    hostname: nats1
+    restart: unless-stopped
+
+    command: ["-c", "/etc/nats/nats.conf"]
+
+    volumes:
+      - ./nats/nats-1.conf:/etc/nats/nats.conf:ro
+      - ./nats/accounts.conf:/etc/nats/accounts.conf:ro
+      - nats1:/data
+
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8222/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+    networks:
+      - event-platform
+
+  nats2:
+    image: nats:2.11-alpine
+    container_name: nats2
+    hostname: nats2
+    restart: unless-stopped
+
+    command: ["-c", "/etc/nats/nats.conf"]
+
+    volumes:
+      - ./nats/nats-2.conf:/etc/nats/nats.conf:ro
+      - ./nats/accounts.conf:/etc/nats/accounts.conf:ro
+      - nats2:/data
+
+    ports:
+      - "4223:4222"
+      - "8223:8222"
+
+    networks:
+      - event-platform
+
+  nats3:
+    image: nats:2.11-alpine
+    container_name: nats3
+    hostname: nats3
+    restart: unless-stopped
+
+    command: ["-c", "/etc/nats/nats.conf"]
+
+    volumes:
+      - ./nats/nats-3.conf:/etc/nats/nats.conf:ro
+      - ./nats/accounts.conf:/etc/nats/accounts.conf:ro
+      - nats3:/data
+
+    ports:
+      - "4224:4222"
+      - "8224:8222"
+
+    networks:
+      - event-platform
+
+  nats-box:
+    image: natsio/nats-box:latest
+    container_name: nats-box
+    stdin_open: true
+    tty: true
+
+    depends_on:
+      - nats1
+
+    networks:
+      - event-platform
+
+  # --- Redis Streams: Sentinel-managed primary/replica HA (opt-in) -----
+  # Not started by `docker compose up` / `make up`. Bring it up with:
+  #   docker compose --profile redis up -d
+  # or: make -C docker redis-up
+  #
+  # pkg/transport/redisstream connects via Sentinel (redis.NewFailoverClient),
+  # not a fixed host:port, so it discovers the current primary and
+  # reconnects automatically after a failover — see
+  # examples/redisstream-quickstart for how a client points at this.
+  redis-primary:
+    image: redis:7-alpine
+    container_name: redis-primary
+    hostname: redis-primary
+    restart: unless-stopped
+
+    # Dev-only credential (same documented pattern as docker/nats/accounts.conf).
+    command: ["redis-server", "--requirepass", "redis123", "--appendonly", "yes"]
+
+    volumes:
+      - redis-primary-data:/data
+
+    ports:
+      - "6379:6379"
+
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "redis123", "--no-auth-warning", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+    networks:
+      - event-platform
+    profiles: ["redis"]
+
+  redis-replica-1:
+    image: redis:7-alpine
+    container_name: redis-replica-1
+    hostname: redis-replica-1
+    restart: unless-stopped
+
+    command:
+      [
+        "redis-server",
+        "--requirepass", "redis123",
+        "--masterauth", "redis123",
+        "--replicaof", "redis-primary", "6379",
+        "--appendonly", "yes",
+      ]
+
+    volumes:
+      - redis-replica-1-data:/data
+
+    ports:
+      - "6380:6379"
+
+    depends_on:
+      - redis-primary
+
+    networks:
+      - event-platform
+    profiles: ["redis"]
+
+  redis-replica-2:
+    image: redis:7-alpine
+    container_name: redis-replica-2
+    hostname: redis-replica-2
+    restart: unless-stopped
+
+    command:
+      [
+        "redis-server",
+        "--requirepass", "redis123",
+        "--masterauth", "redis123",
+        "--replicaof", "redis-primary", "6379",
+        "--appendonly", "yes",
+      ]
+
+    volumes:
+      - redis-replica-2-data:/data
+
+    ports:
+      - "6381:6379"
+
+    depends_on:
+      - redis-primary
+
+    networks:
+      - event-platform
+    profiles: ["redis"]
+
+  # sentinel-1/2/3 each mount their OWN config file (not shared) because
+  # Sentinel rewrites it at runtime to persist discovered replica/sentinel
+  # state — three containers writing the same file would corrupt it. Same
+  # reason docker/nats/ has per-node confs instead of one shared file.
+  sentinel-1:
+    image: redis:7-alpine
+    container_name: sentinel-1
+    hostname: sentinel-1
+    restart: unless-stopped
+
+    command: ["redis-sentinel", "/etc/redis/sentinel.conf"]
+
+    volumes:
+      - ./redis/sentinel-1.conf:/etc/redis/sentinel.conf
+
+    ports:
+      - "26379:26379"
+
+    depends_on:
+      - redis-primary
+
+    networks:
+      - event-platform
+    profiles: ["redis"]
+
+  sentinel-2:
+    image: redis:7-alpine
+    container_name: sentinel-2
+    hostname: sentinel-2
+    restart: unless-stopped
+
+    command: ["redis-sentinel", "/etc/redis/sentinel.conf"]
+
+    volumes:
+      - ./redis/sentinel-2.conf:/etc/redis/sentinel.conf
+
+    ports:
+      - "26380:26379"
+
+    depends_on:
+      - redis-primary
+
+    networks:
+      - event-platform
+    profiles: ["redis"]
+
+  sentinel-3:
+    image: redis:7-alpine
+    container_name: sentinel-3
+    hostname: sentinel-3
+    restart: unless-stopped
+
+    command: ["redis-sentinel", "/etc/redis/sentinel.conf"]
+
+    volumes:
+      - ./redis/sentinel-3.conf:/etc/redis/sentinel.conf
+
+    ports:
+      - "26381:26379"
+
+    depends_on:
+      - redis-primary
+
+    networks:
+      - event-platform
+    profiles: ["redis"]
+
+  # --- Monitoring stack (opt-in) ---------------------------------------
+  # Not started by `docker compose up` / `make up`. Bring it up with:
+  #   docker compose --profile monitoring up -d
+  # or: make -C docker monitoring-up
+  #
+  # One exporter sidecar per NATS node, per the exporter's own guidance
+  # (aggregating multiple servers behind a single exporter instance is
+  # discouraged) — see docker/prometheus/prometheus.yml for how Prometheus
+  # scrapes all three.
+  nats-exporter-1:
+    image: natsio/prometheus-nats-exporter:latest
+    container_name: nats-exporter-1
+    restart: unless-stopped
+    command: ["-varz", "-connz", "-routez", "-subz", "-jsz=all", "-p", "7777", "http://nats1:8222"]
+    depends_on:
+      - nats1
+    networks:
+      - event-platform
+    profiles: ["monitoring"]
+
+  nats-exporter-2:
+    image: natsio/prometheus-nats-exporter:latest
+    container_name: nats-exporter-2
+    restart: unless-stopped
+    command: ["-varz", "-connz", "-routez", "-subz", "-jsz=all", "-p", "7777", "http://nats2:8222"]
+    depends_on:
+      - nats2
+    networks:
+      - event-platform
+    profiles: ["monitoring"]
+
+  nats-exporter-3:
+    image: natsio/prometheus-nats-exporter:latest
+    container_name: nats-exporter-3
+    restart: unless-stopped
+    command: ["-varz", "-connz", "-routez", "-subz", "-jsz=all", "-p", "7777", "http://nats3:8222"]
+    depends_on:
+      - nats3
+    networks:
+      - event-platform
+    profiles: ["monitoring"]
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    restart: unless-stopped
+
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+
+    ports:
+      - "9090:9090"
+
+    depends_on:
+      - nats-exporter-1
+      - nats-exporter-2
+      - nats-exporter-3
+
+    networks:
+      - event-platform
+    profiles: ["monitoring"]
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: grafana
+    restart: unless-stopped
+
+    environment:
+      # Dev-only default credentials (Grafana's own defaults, set
+      # explicitly). Change before exposing this beyond your machine.
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - grafana-data:/var/lib/grafana
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      - prometheus
+
+    networks:
+      - event-platform
+    profiles: ["monitoring"]
+
+networks:
+  event-platform:
+    driver: bridge
+
+volumes:
+  nats1:
+    driver: local
+  nats2:
+    driver: local
+  nats3:
+    driver: local
+  redis-primary-data:
+    driver: local
+  redis-replica-1-data:
+    driver: local
+  redis-replica-2-data:
+    driver: local
+  prometheus-data:
+    driver: local
+  grafana-data:
+    driver: local
