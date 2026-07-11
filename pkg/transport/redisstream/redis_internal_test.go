@@ -6,7 +6,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/vuonweb/go-event/pkg/config"
+	"github.com/vuon-web/go-event/pkg/config"
 )
 
 func TestEncodeDecodeFieldsRoundTrip(t *testing.T) {

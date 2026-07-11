@@ -3,7 +3,7 @@ package event
 import (
 	"testing"
 
-	"github.com/vuonweb/go-event/pkg/serializer"
+	"github.com/vuon-web/go-event/pkg/serializer"
 )
 
 type testPayload struct {

@@ -8,7 +8,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/vuonweb/go-event/pkg/event"
+	"github.com/vuon-web/go-event/pkg/event"
 )
 
 func TestRecoveryCatchesPanic(t *testing.T) {

@@ -9,7 +9,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/vuonweb/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/broker"
 )
 
 // stubBroker is a minimal broker.Broker used only to prove Open returns

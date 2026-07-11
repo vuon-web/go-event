@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/vuonweb/go-event/pkg/event"
+	"github.com/vuon-web/go-event/pkg/event"
 )
 
 // Recovery catches panics from the wrapped Handler and converts them into an

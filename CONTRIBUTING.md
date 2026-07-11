@@ -8,7 +8,7 @@ focused PRs are the easiest to review and merge.
 Requires Go 1.25+ and Docker (for the live NATS/Redis examples).
 
 ```bash
-git clone https://github.com/vuonweb/go-event.git
+git clone https://github.com/vuon-web/go-event.git
 cd go-event
 go build ./...
 ```

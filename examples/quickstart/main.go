@@ -14,16 +14,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/vuonweb/go-event/pkg/config"
-	"github.com/vuonweb/go-event/pkg/event"
-	"github.com/vuonweb/go-event/pkg/middleware"
-	"github.com/vuonweb/go-event/pkg/retry"
-	"github.com/vuonweb/go-event/pkg/serializer"
+	"github.com/vuon-web/go-event/pkg/config"
+	"github.com/vuon-web/go-event/pkg/event"
+	"github.com/vuon-web/go-event/pkg/middleware"
+	"github.com/vuon-web/go-event/pkg/retry"
+	"github.com/vuon-web/go-event/pkg/serializer"
 
 	// Blank-imported for its init() side effect: registers "nats" as a
 	// config.Driver. Switching to Kafka later would mean swapping this one
 	// import — no other line in this file would change.
-	_ "github.com/vuonweb/go-event/pkg/transport/nats"
+	_ "github.com/vuon-web/go-event/pkg/transport/nats"
 )
 
 // SurveyCreated is a typed event constant — business code never publishes

@@ -9,7 +9,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/vuonweb/go-event/pkg/event"
+	"github.com/vuon-web/go-event/pkg/event"
 )
 
 func TestLoggingPassesThroughResultAndLogsContext(t *testing.T) {

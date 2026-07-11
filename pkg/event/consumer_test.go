@@ -9,8 +9,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/vuonweb/go-event/pkg/retry"
-	"github.com/vuonweb/go-event/pkg/serializer"
+	"github.com/vuon-web/go-event/pkg/retry"
+	"github.com/vuon-web/go-event/pkg/serializer"
 )
 
 func TestConsumerAcksOnSuccess(t *testing.T) {

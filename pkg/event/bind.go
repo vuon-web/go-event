@@ -1,6 +1,6 @@
 package event
 
-import "github.com/vuonweb/go-event/pkg/serializer"
+import "github.com/vuon-web/go-event/pkg/serializer"
 
 // Bind decodes evt.Payload into T using ser — a one-line convenience over
 // calling ser.Unmarshal directly inside a handler.

@@ -16,8 +16,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/redis/go-redis/v9"
 
-	"github.com/vuonweb/go-event/pkg/broker"
-	"github.com/vuonweb/go-event/pkg/config"
+	"github.com/vuon-web/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/config"
 )
 
 // Options holds Redis Streams-specific tuning that has no cross-backend

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"sync"
 
-	"github.com/vuonweb/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/broker"
 )
 
 // Factory constructs a broker.Broker for a registered Driver.
@@ -20,7 +20,7 @@ var (
 // packages call this from init(), so the way to make a driver available is
 // to blank-import its package, e.g.:
 //
-//	import _ "github.com/vuonweb/go-event/pkg/transport/nats"
+//	import _ "github.com/vuon-web/go-event/pkg/transport/nats"
 func Register(driver Driver, f Factory) {
 	mu.Lock()
 	defer mu.Unlock()

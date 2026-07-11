@@ -4,7 +4,7 @@ import (
 	"context"
 	"log/slog"
 
-	"github.com/vuonweb/go-event/pkg/event"
+	"github.com/vuon-web/go-event/pkg/event"
 )
 
 // Logging logs each handling attempt: debug on success, error on failure,

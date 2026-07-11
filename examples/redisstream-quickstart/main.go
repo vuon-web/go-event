@@ -21,16 +21,16 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/vuonweb/go-event/pkg/config"
-	"github.com/vuonweb/go-event/pkg/event"
-	"github.com/vuonweb/go-event/pkg/middleware"
-	"github.com/vuonweb/go-event/pkg/retry"
-	"github.com/vuonweb/go-event/pkg/serializer"
+	"github.com/vuon-web/go-event/pkg/config"
+	"github.com/vuon-web/go-event/pkg/event"
+	"github.com/vuon-web/go-event/pkg/middleware"
+	"github.com/vuon-web/go-event/pkg/retry"
+	"github.com/vuon-web/go-event/pkg/serializer"
 
 	// Blank-imported for its init() side effect: registers "redis" as a
 	// config.Driver. This is the only import that differs from
 	// examples/quickstart.
-	_ "github.com/vuonweb/go-event/pkg/transport/redisstream"
+	_ "github.com/vuon-web/go-event/pkg/transport/redisstream"
 )
 
 // SurveyCreated is a typed event constant — business code never publishes

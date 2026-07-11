@@ -6,8 +6,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/vuonweb/go-event/pkg/broker"
-	"github.com/vuonweb/go-event/pkg/serializer"
+	"github.com/vuon-web/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/serializer"
 )
 
 // Client is the default Publisher implementation: it fills in the Event

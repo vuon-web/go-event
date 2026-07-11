@@ -3,8 +3,8 @@ package redisstream
 import (
 	"context"
 
-	"github.com/vuonweb/go-event/pkg/broker"
-	"github.com/vuonweb/go-event/pkg/config"
+	"github.com/vuon-web/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/config"
 )
 
 func init() {

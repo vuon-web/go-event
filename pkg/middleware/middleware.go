@@ -2,7 +2,7 @@
 // event.Handler for cross-cutting concerns (logging, panic recovery, ...).
 package middleware
 
-import "github.com/vuonweb/go-event/pkg/event"
+import "github.com/vuon-web/go-event/pkg/event"
 
 // Chain composes middlewares into one, applied outermost-first.
 func Chain(mws ...event.Middleware) event.Middleware {

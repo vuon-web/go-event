@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/vuonweb/go-event/pkg/broker"
-	"github.com/vuonweb/go-event/pkg/retry"
-	"github.com/vuonweb/go-event/pkg/serializer"
+	"github.com/vuon-web/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/retry"
+	"github.com/vuon-web/go-event/pkg/serializer"
 )
 
 // dlqPublishFailureBackoff is the redelivery delay used when publishing to

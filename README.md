@@ -10,7 +10,7 @@ subscribes to typed domain events — it never imports a broker SDK, and never
 implements its own retry/dead-letter logic.
 
 ```go
-import "github.com/vuonweb/go-event/pkg/event" // not "github.com/nats-io/nats.go"
+import "github.com/vuon-web/go-event/pkg/event" // not "github.com/nats-io/nats.go"
 ```
 
 ## Why
@@ -66,7 +66,7 @@ vision and roadmap.
 ## Install
 
 ```bash
-go get github.com/vuonweb/go-event
+go get github.com/vuon-web/go-event
 ```
 
 ## Quickstart
@@ -81,7 +81,7 @@ type SurveyCreatedPayload struct {
 
 // Blank-imported for its init() side effect: registers "nats" as a
 // config.Driver. Switching to Kafka later means swapping this one import.
-import _ "github.com/vuonweb/go-event/pkg/transport/nats"
+import _ "github.com/vuon-web/go-event/pkg/transport/nats"
 
 cfg := config.Config{
     Driver: config.DriverNATS,

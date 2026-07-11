@@ -11,8 +11,8 @@ import (
 	natsgo "github.com/nats-io/nats.go"
 	"github.com/nats-io/nats.go/jetstream"
 
-	"github.com/vuonweb/go-event/pkg/broker"
-	"github.com/vuonweb/go-event/pkg/config"
+	"github.com/vuon-web/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/config"
 )
 
 // Options holds NATS/JetStream-specific tuning that has no cross-backend

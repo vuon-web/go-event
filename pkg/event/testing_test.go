@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/vuonweb/go-event/pkg/broker"
+	"github.com/vuon-web/go-event/pkg/broker"
 )
 
 type publishedMessage struct {

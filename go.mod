@@ -1,4 +1,4 @@
-module github.com/vuonweb/go-event
+module github.com/vuon-web/go-event
 
 go 1.25.7
 
