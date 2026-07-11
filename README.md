@@ -1,8 +1,8 @@
 # go-event
 
-[![CI](https://github.com/vuonweb/go-event/actions/workflows/ci.yml/badge.svg)](https://github.com/vuonweb/go-event/actions/workflows/ci.yml)
-[![Go Reference](https://pkg.go.dev/badge/github.com/vuonweb/go-event.svg)](https://pkg.go.dev/github.com/vuonweb/go-event)
-[![Go Report Card](https://goreportcard.com/badge/github.com/vuonweb/go-event)](https://goreportcard.com/report/github.com/vuonweb/go-event)
+[![CI](https://github.com/vuon-web/go-event/actions/workflows/ci.yml/badge.svg)](https://github.com/vuon-web/go-event/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/vuon-web/go-event.svg)](https://pkg.go.dev/github.com/vuon-web/go-event)
+[![Go Report Card](https://goreportcard.com/badge/github.com/vuon-web/go-event)](https://goreportcard.com/report/github.com/vuon-web/go-event)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A broker-agnostic event-driven framework for Go. Business code publishes and
