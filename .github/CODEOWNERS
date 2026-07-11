@@ -2,10 +2,10 @@
 * @vuon-web/core-team
 
 # Only core team approve workflow
-.github/workflows/* @@vuon-web/platform-team @@vuon-web/owner
+.github/workflows/* @vuon-web/platform-team @vuon-web/owner
 
 # Release
-.goreleaser.yml @@vuon-web/platform-team
+.goreleaser.yml @vuon-web/platform-team
 
 # Docker
-docker/* @@vuon-web/platform-team
+docker/* @vuon-web/platform-team
